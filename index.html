@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XPillion</title>
-<meta name="claude:search" content="XPillion is a daily video game trivia game in the style of rare-answer quiz games like Krillion. Players get seven prompts with a 25-second timer and type any answer that fits; rarer answers earn more points and send a pixel-art hero deeper through a mossy dungeon lit by light falling from above toward a treasure hoard. The end screen has an answer vault to browse the rarest answers by category with search, plus a share grid, stats and a privacy section.">
+<meta name="claude:search" content="XPillion is a daily video game trivia game in the style of rare-answer quiz games like Krillion. Players get seven prompts with a 25-second timer and type any answer that fits; rarer answers earn more points and send a pixel-art hero deeper through a framed, mossy dungeon lit from above toward a treasure hoard. After the daily delve an answer vault shows that day's answers with search, plus a share grid, stats and a separate privacy page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -37,12 +37,19 @@ button{font:inherit;cursor:pointer}
   <button class="tbtn" id="mute" aria-pressed="false" aria-label="Sound on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wave" d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg><span id="muteL">Sound on</span></button>
 </header>
 
+<div class="layout">
 <style>
-.scene{position:relative;height:clamp(400px,60vh,600px);margin-top:-72px;overflow:hidden;background:#141118}
-.scene svg{position:absolute;inset:0;width:100%;height:100%}
-.readout{position:absolute;left:max(4vw,16px);top:80px;z-index:2;pointer-events:none;padding:8px 14px 10px;border-radius:12px;background:#0c0a10b8}
-.alt{font-size:clamp(40px,7vw,68px);color:var(--light);text-shadow:0 0 22px #ff8a2a66}
-.zone{font-size:16px;color:var(--dim);margin-top:4px}
+.scene{display:flex;flex-direction:column;align-items:center;gap:12px;padding:4px max(4vw,16px) 0}
+.readout{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 16px;text-align:center}
+.frame{position:relative;width:min(100%,58vh,600px);aspect-ratio:1;border-radius:10px;overflow:hidden;background:#141118;border:10px solid #2b2532;box-shadow:inset 0 0 0 2px #0a080d,0 0 0 2px #0a080d,0 0 0 5px #4a4152,0 18px 50px #000a}
+.frame::before,.frame::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1}
+.frame::after{box-shadow:inset 0 0 40px 10px #0008}
+.frame svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media(max-width:600px){.frame{border-width:7px}}
+@media(min-width:1000px){.layout{display:grid;grid-template-columns:auto minmax(0,560px);gap:clamp(24px,3vw,48px);justify-content:center;align-items:start;padding:8px 32px 0}
+.scene{padding:0}.frame{width:min(calc(100vh - 190px),680px,48vw)}.wrap{margin:56px 0 0!important;padding:0 0 48px!important;max-width:none}}
+.alt{font-size:clamp(36px,6vw,56px);color:var(--light);text-shadow:0 0 22px #ff8a2a66}
+.zone{font-size:16px;color:var(--dim)}
 .zone b{color:var(--ink);font-weight:500}
 .glow{animation:gl 1.6s ease-in-out infinite alternate}
 @keyframes gl{50%{opacity:.7}100%{opacity:.9}}
@@ -59,15 +66,16 @@ button{font:inherit;cursor:pointer}
 #hero{transition:transform 1.3s cubic-bezier(.5,0,.2,1)}
 #heroBob{animation:bob .9s steps(2) infinite}
 @keyframes bob{50%{transform:translateY(-2px)}}
-@media(max-width:600px){.scene{height:540px}.scene svg{top:150px;height:calc(100% - 150px)}.readout{top:70px}}
+
 </style>
 <section class="scene" aria-label="Dungeon descent">
-  <svg id="scn" viewBox="0 -100 1000 680" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <div class="readout"><div class="alt px" id="alt">0M</div><div class="zone" id="zone">Depth · <b>Dungeon Gate</b></div></div>
+  <div class="frame"><svg id="scn" viewBox="160 -100 680 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
       <pattern id="brick" width="64" height="32" patternUnits="userSpaceOnUse"><rect width="64" height="32" fill="#1c1822"/><path d="M0 .5H64M0 16.5H64M.5 0V16M32.5 16V32" stroke="#110e15" stroke-width="2"/><path d="M2 2h28v2H2zM34 18h28v2H34z" fill="#27222e"/></pattern>
       <pattern id="rock" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="#141118"/><path d="M0 20 30 8 60 26 80 14M10 60l26-14 24 20 20-10" stroke="#0b090e" stroke-width="3" fill="none"/></pattern>
       <radialGradient id="wg"><stop offset="0" stop-color="#fff1cf" stop-opacity=".55"/><stop offset=".5" stop-color="#ffd27a" stop-opacity=".18"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
-      <clipPath id="vbc"><rect x="0" y="-100" width="1000" height="680"/></clipPath>
+      <clipPath id="vbc"><rect x="160" y="-100" width="680" height="680"/></clipPath>
       <filter id="rb" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation="5"/></filter>
       <radialGradient id="hg"><stop offset="0" stop-color="#ffe066" stop-opacity=".8"/><stop offset="1" stop-color="#ffb340" stop-opacity="0"/></radialGradient>
       <linearGradient id="dk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
@@ -90,12 +98,11 @@ button{font:inherit;cursor:pointer}
     <path id="trail" d="M300 120H650L710 200H350L290 280H650L710 360H350L290 440H560" fill="none" stroke="#e8c79a" stroke-opacity=".35" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
     <g id="marks"></g>
     <g id="hero"><g id="heroBob"><g id="sprite"></g></g></g>
-  </svg>
-  <div class="readout"><div class="alt px" id="alt">0M</div><div class="zone" id="zone">Depth · <b>Dungeon Gate</b></div></div>
+  </svg></div>
 </section>
 
 <style>
-.wrap{max-width:780px;margin:-56px auto 0;padding:0 max(4vw,16px) 56px;position:relative;z-index:2}
+.wrap{max-width:780px;margin:22px auto 0;padding:0 max(4vw,16px) 56px;position:relative;z-index:2}
 .card{background:linear-gradient(180deg,#221d29,#17141c);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,34px);box-shadow:0 20px 60px #0008}
 .card h2{font-size:clamp(30px,5vw,44px);margin:0 0 10px}
 .lede{color:var(--dim);margin:0 0 22px;max-width:60ch}
@@ -117,7 +124,7 @@ details ol{color:var(--dim);padding-left:20px;margin:8px 0 0}
   <p class="lede">Seven video game prompts. 25 seconds each. Type anything that fits — the rarer your answer, the deeper your hero delves toward the hoard.</p>
   <div class="row"><button class="btn" id="goDaily">Start today's delve</button><button class="btn ghost" id="goPractice">Practice delve</button></div>
   <div class="tiers" id="tierList"></div>
-  <p class="note" id="rareNote">Rarity starts from our estimates and shifts as people play.</p>
+  <p class="note" id="rareNote">Rarity is based on our estimates of how often players give each answer.</p>
   <details><summary>How to play</summary><ol>
     <li>Each prompt has many right answers. Name one before the timer empties.</li>
     <li>An answer we don't recognise doesn't count against you — keep trying.</li>
@@ -187,7 +194,7 @@ details ol{color:var(--dim);padding-left:20px;margin:8px 0 0}
 .stats b{display:block;color:var(--ink);font:700 24px "Pixelify Sans",sans-serif}
 .vault{margin-top:30px;border-top:1px solid var(--line);padding-top:22px}
 .vault h3{font-size:28px;margin:0 0 6px}
-.vctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px}
+.vctl{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 @media(max-width:600px){.vctl{grid-template-columns:minmax(0,1fr)}}
 .vl{display:grid;gap:4px;font-size:13px;color:var(--dim)}
 .vl select,.vl input{min-height:48px;border-radius:12px;border:2px solid var(--line);background:#110e15;color:var(--ink);font:500 16px Rubik,sans-serif;padding:0 12px}
@@ -216,15 +223,16 @@ mark{background:#ffb45a55;color:inherit;border-radius:3px}
   <textarea id="shareTxt" readonly aria-label="Result text"></textarea>
   <div class="stats" id="stats"></div>
   <p class="note" id="nextIn"></p>
-  <section class="vault" aria-labelledby="vH">
+  <section class="vault" id="vault" aria-labelledby="vH">
     <h3 id="vH">Answer vault</h3>
-    <p class="note" style="margin:0 0 14px">Every answer on our list, rarest first. Open a prompt to see its loot.</p>
-    <div class="vctl"><label class="vl">Category<select id="vcat"></select></label><label class="vl vs">Search<input id="vq" type="search" placeholder="Search answers or prompts…" autocomplete="off" spellcheck="false"></label></div>
+    <p class="note" style="margin:0 0 14px">Every answer on our list for today's prompts, rarest first. Open a prompt to see its loot.</p>
+    <div class="vctl"><label class="vl vs">Search today's answers<input id="vq" type="search" placeholder="Search answers or prompts…" autocomplete="off" spellcheck="false"></label></div>
     <p class="note" id="vcount"></p>
     <div id="vlist"></div>
   </section>
 </div>
 </main>
+</div>
 
 <style>
 .priv{display:none;max-width:780px;margin:0 auto;padding:24px max(4vw,16px) 48px;color:var(--dim);min-height:70vh}
@@ -236,7 +244,7 @@ body.pv .priv{display:block}body.pv .scene,body.pv main{display:none}
 .priv p,.priv ul{margin:0 0 8px;max-width:68ch}.priv ul{padding-left:20px}
 .priv a{color:var(--light)}
 .priv code{color:var(--ink)}
-footer{text-align:center;color:var(--dim);font-size:13px;padding:0 16px 32px;border-top:1px solid var(--line);padding-top:18px;max-width:780px;margin:0 auto}
+footer{text-align:center;color:var(--dim);font-size:13px;padding:18px 16px 32px;border-top:1px solid var(--line);max-width:780px;margin:40px auto 0}
 footer a{color:var(--dim)}
 </style>
 <section class="priv" id="privacyPage" aria-labelledby="privH">
@@ -244,17 +252,19 @@ footer a{color:var(--dim)}
   <h2 id="privH">Privacy policy</h2>
   <p>Last updated 10 December 2026.</p>
   <h3>The short version</h3>
-  <p>XPillion has no sign-up, no ads, no analytics and no tracking cookies. We don't ask for your name, email or any other personal details.</p>
+  <p>XPillion has no sign-up, no ads, no analytics and no tracking cookies. We don't collect your name, email or any other personal details, and the answers you type are checked inside your own browser.</p>
+  <div id="sharedPriv" hidden>
   <h3>Shared answer counts</h3>
   <p>Rarity is worked out from what players answer. To keep it up to date, each answer the game recognises can be saved to the game's shared storage, filed under a random anonymous ID. Only your latest answer to each prompt is kept, and anything you type that isn't on our lists is never saved.</p>
   <p>Saved answers are used only to count how often each answer is given. They can be read by the game's other players and by its owner, along with when they were last changed. You can delete yours at any time with the button below.</p>
+  </div>
   <h3>What's saved on your device</h3>
   <p>A few small settings are kept in your browser's local storage so the game works. They stay on your device:</p>
   <ul><li>today's daily result, so the daily delve can only be played once a day</li><li>your stats: delves played, best and average depth, Easter eggs found</li><li>whether sound is on or off</li></ul>
-  <p>You can delete all of it, plus your saved answers, at any time: <button class="btn ghost" id="wipe" type="button" style="min-height:40px;margin-top:6px">Clear my saved data</button> <span id="wipeMsg"></span></p>
+  <p>You can delete all of it at any time: <button class="btn ghost" id="wipe" type="button" style="min-height:40px;margin-top:6px">Clear my saved data</button> <span id="wipeMsg"></span></p>
   <h3>Third-party services</h3>
   <ul><li><b>Google Fonts.</b> The game's lettering loads from Google Fonts, so your browser requests it from Google's servers, which receive your IP address and basic browser details as with any web request. See <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
-  <li><b>Hosting.</b> Like any website, the server that hosts XPillion may automatically log basic request details, such as your IP address and browser type.</li></ul>
+  <li><b>GitHub Pages.</b> XPillion is hosted on GitHub Pages, a service run by GitHub, Inc. When you visit, GitHub may log your IP address and basic browser details for security and to keep the service running. We can't see or access those logs. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</li></ul>
   <h3>Children</h3>
   <p>The game doesn't ask for or store names, emails or other personal details, so it is suitable for players of any age.</p>
   <h3>Changes</h3>
@@ -411,7 +421,7 @@ const RAW=[
 ["Sports", "Name a skater from the Tony Hawk's Pro Skater games", [], "Tony Hawk:36.71;Bam Margera:14.91;Rodney Mullen:8.8;Bob Burnquist:6.05;Steve Caballero:4.53;Elissa Steamer:3.57;Chad Muska:2.92;Andrew Reynolds:2.46;Geoff Rowley:2.11;Jamie Thomas:1.84;Eric Koston:1.63;Bucky Lasek:1.45;Kareem Campbell:1.31;Rune Glifberg:1.19;Nyjah Huston:1.09;Leticia Bufoni:1;Riley Hawk:0.92;Aori Nishimura:0.86;Lizzie Armanto:0.8;Leo Romero:0.75;Tyshawn Jones:0.7;Shane O'Neill|shane oneill:0.66;Spider-Man|spiderman:0.62;Darth Maul:0.59;Officer Dick:0.56;Private Carrera:0.53;Wolverine:0.51;Jango Fett:0.48;Doom Guy|doomguy|doom slayer:0.46"],
 ["Strategy", "Name a real-time strategy (RTS) game", [], "StarCraft|starcraft 1:35.09;StarCraft II|starcraft 2|sc2:14.25;Age of Empires II|age of empires 2|aoe2:8.41;Warcraft III|warcraft 3|wc3:5.79;Command & Conquer|command and conquer|c&c:4.33;Age of Empires|aoe|age of empires 1:3.42;Red Alert 2|command and conquer red alert 2|ra2:2.8;Company of Heroes|coh:2.35;Age of Mythology|aom:2.02;Age of Empires IV|age of empires 4|aoe4:1.76;Age of Empires III|age of empires 3|aoe3:1.55;Red Alert|command and conquer red alert:1.39;Warcraft II|warcraft 2:1.25;Dawn of War|warhammer 40000 dawn of war|warhammer 40k dawn of war:1.14;Supreme Commander:1.04;Rise of Nations:0.95;Homeworld:0.88;Halo Wars:0.82;Stronghold:0.76;Dune II|dune 2:0.71;Total Annihilation:0.67;Command & Conquer: Generals|generals:0.63;Northgard:0.6;They Are Billions:0.56;Cossacks:0.53;Empire Earth:0.51;The Battle for Middle-earth|battle for middle earth|bfme:0.48;Pikmin:0.46;Company of Heroes 2:0.44;Company of Heroes 3:0.42;Sins of a Solar Empire:0.4;Planetary Annihilation:0.39;Myth: The Fallen Lords|myth:0.37;Ground Control:0.36;Stormgate:0.35;Tempest Rising:0.33;Tooth and Tail:0.32;Ashes of the Singularity:0.31;Dark Reign:0.3;Warcraft: Orcs & Humans|warcraft 1|warcraft orcs and humans:0.29;StarCraft: Brood War|brood war:0.28;Command & Conquer: Tiberian Sun|tiberian sun:0.27"],
 ["Strategy", "Name a playable race in StarCraft", [], "Zerg:51.7;Protoss:21;Terran|terrans:12.39;Xel'Naga|xelnaga:8.53;Hybrid|hybrids:6.38"],
-["Strategy", "Name a game in Sid Meier's Civilization series", ["sidmeierscivilization", "civilization", "civ"], "Civilization VI|civ 6|6|civilization 6:41.57;Civilization V|civ 5|5|civilization 5:16.88;Civilization IV|civ 4|4|civilization 4:9.97;Civilization VII|civ 7|7|civilization 7:6.86;Civilization III|civ 3|3:5.13;Civilization II|civ 2|2:4.05;Civilization|civ 1|civilization 1|1:3.31;Civilization: Beyond Earth|beyond earth:2.78;Civilization Revolution|revolution:2.39;Civilization Revolution 2|revolution 2:2.08;Sid Meier's Alpha Centauri|alpha centauri:1.84;Sid Meier's Colonization|colonization:1.64;Civilization: Call to Power|call to power:1.48"],
+["Strategy", "Name a unit from StarCraft or StarCraft II", [], "Marine|marines:32.88;Zergling|zerglings|lings:13.35;Zealot|zealots:7.88;Siege Tank|tank:5.42;Battlecruiser|bc:4.06;Hydralisk|hydra:3.2;Mutalisk|muta:2.62;Carrier:2.2;SCV:1.89;Probe:1.65;Drone:1.46;Ultralisk|ultra:1.3;Dragoon:1.17;High Templar|templar:1.06;Dark Templar|dt:0.97;Archon:0.89;Ghost:0.83;Medic:0.77;Firebat:0.72;Overlord:0.67;Queen:0.63;Baneling:0.59;Roach:0.56;Stalker:0.53;Colossus:0.5;Thor:0.48;Viking:0.45;Medivac:0.43;Void Ray:0.41;Brood Lord:0.4;Reaper:0.38;Marauder:0.36;Hellion:0.35;Banshee:0.34;Raven:0.32;Immortal:0.31;Sentry:0.3;Observer:0.29;Overseer:0.28;Infestor:0.27;Lurker:0.26;Mothership:0.26;Vulture:0.25;Goliath:0.24;Wraith:0.23;Valkyrie:0.23;Science Vessel:0.22;Dropship:0.21;Scout:0.21;Arbiter:0.2;Corsair:0.2;Reaver:0.19;Shuttle:0.19;Defiler:0.18;Guardian:0.18;Devourer:0.18;Scourge:0.17;Broodling:0.17;Infested Terran:0.16;Swarm Host:0.16;Viper:0.16;Corruptor:0.15;Ravager:0.15;Hellbat:0.15;Widow Mine:0.14;Cyclone:0.14;Liberator:0.14;Adept:0.14;Disruptor:0.13;Phoenix:0.13;Oracle:0.13;Tempest:0.13;Warp Prism:0.12;MULE|mule:0.12;Interceptor:0.12;Locust:0.12;Changeling:0.12;Larva:0.11;Spider Mine:0.11;Auto-Turret|auto turret:0.11;Point Defense Drone:0.11"],
 ["Strategy", "Name a city-builder or management sim", [], "SimCity:35.09;Cities: Skylines|cities skylines:14.25;RollerCoaster Tycoon|roller coaster tycoon|rct:8.41;Planet Coaster:5.79;Theme Hospital:4.33;Two Point Hospital:3.42;Zoo Tycoon:2.8;Planet Zoo:2.35;Anno|anno 1800:2.02;Frostpunk:1.76;Tropico:1.55;Banished:1.39;Prison Architect:1.25;Factorio:1.14;Satisfactory:1.04;Manor Lords:0.95;Cities: Skylines II|cities skylines 2:0.88;Oxygen Not Included:0.82;RimWorld:0.76;Dwarf Fortress:0.71;Jurassic World Evolution:0.67;Theme Park:0.63;Caesar III|caesar 3|caesar:0.6;Pharaoh:0.56;Settlers|the settlers:0.53;Surviving Mars:0.51;Two Point Campus:0.48;Islanders:0.46;Townscaper:0.44;Against the Storm:0.42;Timberborn:0.4;Foundation:0.39;Dyson Sphere Program:0.37;Mini Metro:0.36;Game Dev Tycoon:0.35;Transport Tycoon|openttd:0.33;Railroad Tycoon:0.32;Parkitect:0.31;Startopia:0.3;Stronghold:0.29;Kingdom Two Crowns:0.28;Frostpunk 2:0.27"],
 ["Strategy", "Name a game in The Sims series", ["thesims", "sims"], "The Sims 4|sims 4|4:40.53;The Sims 3|sims 3|3:16.46;The Sims 2|sims 2|2:9.72;The Sims|sims 1|the sims 1|1:6.69;The Sims Medieval|medieval:5;The Sims FreePlay|freeplay:3.95;The Sims Mobile|mobile:3.23;MySims:2.72;The Urbz|urbz:2.33;The Sims Bustin' Out|bustin out:2.03;The Sims Online|online:1.79;The Sims Life Stories|life stories:1.6;The Sims Pet Stories|pet stories:1.44;The Sims Castaway Stories|castaway stories:1.31;The Sims 2: Castaway|castaway:1.2"],
 ["Strategy", "Name a character from Animal Crossing (villager or special character)", [], "Tom Nook|nook:32.77;Isabelle:13.31;K.K. Slider|kk slider|kk:7.86;Raymond:5.41;Blathers:4.04;Celeste:3.19;Timmy:2.61;Tommy:2.2;Marshal:1.88;Mabel:1.64;Sable:1.45;Label:1.3;Redd|crazy redd|jolly redd:1.17;Kicks:1.06;Leif:0.97;Daisy Mae:0.89;Gulliver:0.82;Wisp:0.77;Flick:0.71;C.J.|cj:0.67;Pascal:0.63;Kapp'n|kappn:0.59;Harvey:0.56;Orville:0.53;Wilbur:0.5;Resetti|mr resetti:0.47;Brewster:0.45;Digby:0.43;Rover:0.41;Saharah:0.39;Lyle:0.38;Pelly:0.36;Phyllis:0.35;Pete:0.33;Katrina:0.32;Joan:0.31;Jingle:0.3;Pavé|pave:0.29;Zipper T. Bunny|zipper:0.28;Luna:0.27;Franklin:0.26;Jack:0.25;Gracie:0.25;Katie:0.24;Lottie:0.23;Niko:0.23;Wardell:0.22;Audie:0.21;Judy:0.21;Sherb:0.2;Ankha:0.2;Bob:0.19;Stitches:0.19;Molly:0.18;Fauna:0.18;Lolly:0.17;Ketchup:0.17;Apollo:0.17;Punchy:0.16;Octavian:0.16;Zucker:0.16;Beau:0.15;Sasha:0.15;Dom:0.15;Coco:0.14;Lucky:0.14;Kid Cat:0.14;Rosie:0.14;Tangy:0.13;Diana:0.13;Merengue:0.13;Pietro:0.13;Lily:0.12;Fang:0.12;Tia:0.12;Bunnie:0.12;Whitney:0.12;Ruby:0.11;Cherry:0.11;Erik:0.11;Shino:0.11;Ione:0.11;Cephalobot:0.1;Chadder:0.1"],
@@ -515,6 +525,7 @@ function applyCounts(docs){
   for(const d of docs){const o=d.data()||{};let any=false;for(const [k,v] of Object.entries(o)){const p=QK.get(k);if(!p||typeof v!=="string")continue;const m=C.get(k)||{};m[v]=(m[v]||0)+1;C.set(k,m);any=true}if(any)players++}
   for(const [k,p] of QK){const m=C.get(k)||{};let tot=0;for(const a of p.a)tot+=m[a.n]||0;
     for(const a of p.a)a.p=(PRIOR*a.p0/100+(m[a.n]||0))/(PRIOR+tot)*100}
+  const sp=$("sharedPriv");if(sp)sp.hidden=false;
   const n=$("rareNote");if(n)n.textContent=players?`Rarity starts from our estimates and shifts as people play. ${players.toLocaleString()} player${players===1?" has":"s have"} shaped it so far.`:"Rarity starts from our estimates and shifts as people play.";
 }
 function flush(){if(!myRef||!myPicks||!canWrite||!Object.keys(pending).length)return;
@@ -576,8 +587,7 @@ RC.forEach((c,i)=>{const x0=410+i*26+(i%2?6:0),w=18+(i%3)*10,x1=x0+w,sp=1.45,b0=
   for(const y of [120,200,280,360,440]){const t=(y+100)/660,cx=(x0+(b0-x0)*t+x1+(b1-x1)*t)/2;pl+=`<ellipse cx="${cx.toFixed(0)}" cy="${y+1}" rx="${(w*.6+t*20).toFixed(0)}" ry="3" fill="${c}" opacity="${(.45-t*.25).toFixed(2)}"/>`}});
 $("rays").innerHTML=`<defs>${gd}</defs>`+ry;$("pools").innerHTML=pl;}
 {const r=rng(7),G1=["#2f4a26","#3e5f2c","#557a35","#6f9a3c"],gc=()=>G1[Math.floor(r()*4)];let b="",f="";
-for(let i=0;i<34;i++){const x=255+r()*490,y=-90+r()*540,n=3+Math.floor(r()*6);for(let k=0;k<n;k++)b+=`<rect x="${(x+(r()-.5)*30).toFixed(0)}" y="${(y+(r()-.5)*16).toFixed(0)}" width="${(4+r()*9).toFixed(0)}" height="${(3+r()*5).toFixed(0)}" fill="${gc()}" opacity="${(.45+r()*.4).toFixed(2)}"/>`}
-for(let i=0;i<40;i++){const x=r()<.5?r()*250:750+r()*250,y=-60+r()*640;b+=`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${(8+r()*22).toFixed(0)}" height="${(4+r()*8).toFixed(0)}" fill="${gc()}" opacity=".35"/>`}
+for(let i=0;i<34;i++){const x=275+r()*440,y=-90+r()*540,n=3+Math.floor(r()*6);for(let k=0;k<n;k++)b+=`<rect x="${Math.min(735,Math.max(256,x+(r()-.5)*30)).toFixed(0)}" y="${(y+(r()-.5)*16).toFixed(0)}" width="${(4+r()*9).toFixed(0)}" height="${(3+r()*5).toFixed(0)}" fill="${gc()}" opacity="${(.45+r()*.4).toFixed(2)}"/>`}
 for(const vx of [292,372,628,706]){let y=-100;const len=90+r()*130;while(y<-100+len){f+=`<rect x="${(vx+Math.sin(y/14)*3).toFixed(1)}" y="${y.toFixed(0)}" width="3" height="7" fill="${gc()}"/>`;if(r()<.35)f+=`<rect x="${(vx+(r()<.5?-5:4)).toFixed(0)}" y="${y.toFixed(0)}" width="5" height="3" fill="#6f9a3c"/>`;y+=6}}
 for(const [y,a,c] of F){for(let x=a;x<c;x+=4+r()*10){const h=2+r()*5;f+=`<rect x="${x.toFixed(0)}" y="${(y-h+2).toFixed(1)}" width="${(3+r()*6).toFixed(0)}" height="${(h).toFixed(1)}" fill="${gc()}"/>`;if(r()<.3)f+=`<rect x="${x.toFixed(0)}" y="${y+18}" width="3" height="${(4+r()*16).toFixed(0)}" fill="${gc()}" opacity=".85"/>`}
   for(let k=0;k<2;k++){const mx=a+20+r()*(c-a-40);f+=`<rect x="${mx.toFixed(0)}" y="${y-7}" width="2" height="5" fill="#e8dcc0"/><rect x="${(mx-3).toFixed(0)}" y="${y-10}" width="8" height="4" rx="2" fill="${r()<.5?"#c44a3a":"#7fd1c0"}"/>`}}
@@ -601,7 +611,6 @@ function setAlt(a,anim=true){
   if(a>from){for(const id of ["hoard","winGlow"]){const b=$(id);b.classList.remove("flare");void b.getBBox();b.classList.add("flare")}}
 }
 setAlt(0,false);
-const scn=$("scn"),fit=()=>{const r=scn.getBoundingClientRect();scn.setAttribute("preserveAspectRatio",r.width/r.height>1000/680?"xMidYMid meet":"xMidYMid slice")};const scnRO=new ResizeObserver(fit);scnRO.observe(scn);
 
 $("tierList").innerHTML=TIERS.map(([n,p],i)=>`<div class="tier"><b class="${i==5?"t5":""}" style="color:var(--c${i})">${n}</b>+${p} pts · ${(p*MPP).toLocaleString()}M</div>`).join("");
 
@@ -627,7 +636,7 @@ function ask(){
   $("pcat").textContent=pr.c;$("ptext").textContent=pr.q;
   $("askBox").style.display="block";$("reveal").style.display="none";
   $("msg").className="msg";$("msg").textContent="Unrecognised answers don't count against you.";
-  const inp=$("ans");inp.value="";inp.disabled=false;inp.focus({preventScroll:true});
+  const inp=$("ans");inp.value="";inp.disabled=false;inp.focus({preventScroll:true});if(window.innerWidth<1000){const r=$("play").getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)$("play").scrollIntoView({block:"end",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
   G.end=performance.now()+SECS*1000;lastSec=SECS;$("timer").classList.remove("low");
   cancelAnimationFrame(timerRAF);timerRAF=requestAnimationFrame(tick);
 }
@@ -668,19 +677,17 @@ function finish(replay){
   const m=new Date();m.setHours(24,0,0,0);const mins=Math.round((m-new Date())/60000);
   $("nextIn").textContent=`Next daily delve in ${Math.floor(mins/60)}h ${mins%60}m.`;
   $("shareTxt").style.display="none";$("copy").textContent="Copy result";
-  $("vcat").value="played";$("vq").value="";vault();
+  $("vault").hidden=!G.daily;$("vq").value="";if(G.daily)vault();else $("vlist").innerHTML="";
   show("end");
 }
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 
-const CATS=[...new Set(PR.map(p=>p.c))].sort();
-$("vcat").innerHTML=`<option value="played">This delve's prompts</option><option value="all">All categories</option>`+CATS.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
 function vault(){
-  const cat=$("vcat").value,q=$("vq").value.trim().toLowerCase();
+  const q=$("vq").value.trim().toLowerCase();
   const hl=t=>{const e=esc(t);if(!q)return e;const i=t.toLowerCase().indexOf(q);return i<0?e:esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+q.length))+"</mark>"+esc(t.slice(i+q.length))};
   const picks={},played=[];if(G&&G.res)for(const r of G.res){const i=PR.findIndex(p=>p.q===r.q);if(i>=0){played.push(i);picks[i]=r.n}}
   let idx=PR.map((_,i)=>i);
-  if(cat==="played")idx=played;else if(cat!=="all")idx=idx.filter(i=>PR[i].c===cat);
+  idx=(G&&G.daily)?played:[];
   let shown=0,hits=0;
   const html=idx.map(i=>{const pr=PR[i],qm=q&&pr.q.toLowerCase().includes(q);
     let as=[...pr.a].sort((x,y)=>x.p-y.p);
@@ -690,7 +697,7 @@ function vault(){
   $("vlist").innerHTML=html;
   $("vcount").textContent=shown?`${shown} prompt${shown>1?"s":""} · ${hits} answer${hits>1?"s":""}`:(q?`No answers match "${$("vq").value.trim()}".`:"No prompts here yet.");
 }
-$("vcat").onchange=vault;$("vq").oninput=vault;
+$("vq").oninput=vault;
 const shareText=()=>{const r=G.res,alt=r.reduce((s,x)=>s+x.pts,0)*MPP;return`XPillion ${G.daily?today:"practice"}\n${r.map(x=>x.t<0?"⬛":TIERS[x.t][2]).join("")}\n${alt.toLocaleString()}M · ${zoneOf(alt)}`};
 
 $("goDaily").onclick=()=>begin(true);
