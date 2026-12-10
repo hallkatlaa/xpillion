@@ -715,7 +715,7 @@ $("askForm").onsubmit=e=>{e.preventDefault();const i=$("ans"),v=i.value.trim();i
   if(G.sugg&&v===G.sugg.v){const a=G.sugg.a;G.sugg=null;resolve(a);return}
   G.sugg=null;const pr=PR[G.qs[G.i]],ex=match(v,pr,true);if(ex){resolve(ex);return}
   const a=match(v,pr);
-  if(a){G.sugg={v,a};SFX.hint();$("msg").className="msg err";$("msg").textContent=`Did you mean ${a.n}? Press Enter to confirm.`;return}
+  if(a){G.sugg={v:a.n,a};i.value=a.n;i.select();SFX.hint();$("msg").className="msg err";$("msg").textContent=`Did you mean ${a.n}? Press Enter to confirm.`;return}
   {SFX.nope();const i=$("ans");i.classList.remove("shake");void i.offsetWidth;i.classList.add("shake");$("msg").className="msg err";$("msg").textContent=`"${v.slice(0,40)}" isn't on our list — try another.`;i.value=""}};
 $("ans").addEventListener("keydown",e=>{if(e.key.length===1)SFX.key()});
 $("ans").addEventListener("input",()=>{if(G&&G.sugg&&$("ans").value.trim()!==G.sugg.v){G.sugg=null;$("msg").className="msg";$("msg").textContent="Unrecognised answers don't count against you."}});
